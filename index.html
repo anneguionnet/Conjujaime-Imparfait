@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-20a — present1 : progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-20c — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -584,7 +584,8 @@ function nettoyerPourVoix(txt) {
         .replace(/'\s+/g, "'")
         // Liaison ils/elles devant voyelle ou h
         .replace(/\bils\s+([aàâäeéèêëiîïoôöuùûüœhH])/g, function(m,c){return 'ilz '+c;})
-        .replace(/\belles\s+([aàâäeéèêëiîïoôöuùûüœhH])/g, function(m,c){return 'ellez '+c;})
+        // "ellez" était lu [élé] : on colle le z au verbe → "elle zavouent" = [ɛl zavu]
+        .replace(/\belles\s+([aàâäeéèêëiîïoôöuùûüœhH])/g, function(m,c){return 'elle z'+c;})
         // Supprimer le S final devant consonne ou fin
         .replace(/\bils\b/g, 'il')
         .replace(/\belles\b/g, 'elle')
@@ -905,18 +906,17 @@ const CONFIG = {
         8: { niv:[1,2,3,4], mode:'form-entiere',     nb:8, opa:0    },
     },
 
+    // present2 — progression mixte (même modèle que present1)
+    // Pelotes : ordre fixe (S | T | ENT) en 1-2, mélangées en 3-6 ; orange/rouge en 1-4, violet en 5-6
     present2: {
-        // Séries 1-3 : pelotes, niveaux 1-2, pelotes fixes (pas de shuffle)
-        1: { niv:[1,2], mode:'pelotes', nb:8, opa:1,   shuffle:false },
-        2: { niv:[1,2], mode:'pelotes', nb:8, opa:1,   shuffle:false },
-        3: { niv:[1,2], mode:'pelotes', nb:8, opa:0.5, shuffle:false },
-        // Séries 4-5 : pelotes, niveaux 3-4, pelotes mélangées
-        4: { niv:[3,4], mode:'pelotes', nb:8, opa:0.3, shuffle:true  },
-        5: { niv:[3,4], mode:'pelotes', nb:8, opa:0.1, shuffle:true  },
-        // Séries 6-8 : form, leçon qui réapparaît
-        6: { niv:[1,2], mode:'form',    nb:8, opa:0.7 },
-        7: { niv:[2,3], mode:'form',    nb:8, opa:0.4 },
-        8: { niv:[3,4], mode:'form',    nb:8, opa:0   },
+        1: { niv:[1,2], mode:'pelotes',      nb:8, opa:1,   shuffle:false, mix:{pelotes:3, terminaison:3, entiere:2}, mixFixe:true },
+        2: { niv:[1,2], mode:'pelotes',      nb:8, opa:1,   shuffle:false, mix:{pelotes:3, terminaison:3, entiere:2}, mixFixe:true },
+        3: { niv:[1,2], mode:'pelotes',      nb:8, opa:0.5, shuffle:true,  mix:{pelotes:2, terminaison:3, entiere:3} },
+        4: { niv:[3,4], mode:'pelotes',      nb:8, opa:0.3, shuffle:true,  mix:{pelotes:2, terminaison:3, entiere:3} },
+        5: { niv:[3,4], mode:'pelotes',      nb:8, opa:0.1, shuffle:true,  mix:{pelotes:2, terminaison:3, entiere:3} },
+        6: { niv:[1,2], mode:'pelotes',      nb:8, opa:0.7, shuffle:true,  mix:{pelotes:2, terminaison:3, entiere:3} },
+        7: { niv:[2,3], mode:'form-entiere', nb:8, opa:0.4 },
+        8: { niv:[3,4], mode:'form-entiere', nb:8, opa:0   },
     },
 };
 
@@ -1148,7 +1148,7 @@ function chargerSerie() {
 
     verbesPioches = piocher(cfg);
 
-    if ((jeuActuel === 'accents1' || jeuActuel === 'accents2' || jeuActuel === 'participepasse1' || jeuActuel === 'participepasse2' || jeuActuel === 'participepasse3' || jeuActuel === 'present1') && cfg.mix) {
+    if ((jeuActuel === 'accents1' || jeuActuel === 'accents2' || jeuActuel === 'participepasse1' || jeuActuel === 'participepasse2' || jeuActuel === 'participepasse3' || jeuActuel === 'present1' || jeuActuel === 'present2') && cfg.mix) {
         const liste = [];
         for (let i = 0; i < (cfg.mix.pelotes || 0); i++) liste.push('pelotes');
         for (let i = 0; i < (cfg.mix.terminaison || 0); i++) liste.push('form-terminaison');
@@ -1826,9 +1826,20 @@ function getRadicalP2(v, sujetBrut) {
         if (sujetBrut === 'il' || sujetBrut === 'elle' || sujetBrut === 'on') return v.radicalIl;
         return v.radicalPluriel;
     }
+    // Non pronominal avec radicaux par personne (être : sui- / e- / es-)
+    if (sujetBrut === 'je' && v.radicalJe) return v.radicalJe;
+    if (sujetBrut === 'tu' && v.radicalTu) return v.radicalTu;
+    if ((sujetBrut === 'il' || sujetBrut === 'elle' || sujetBrut === 'on') && v.radicalIl) return v.radicalIl;
     // Non pronominal : radical unique pour je/tu/il, radicalPluriel pour ils/elles
-    if (sujetBrut === 'ils' || sujetBrut === 'elles') return v.radicalPluriel;
+    if (sujetBrut === 'ils' || sujetBrut === 'elles') return v.radicalPluriel || v.radical;
     return v.radical;
+}
+
+// Orthographe alternative (connaît/connait, plaît/plait) : seulement pour il/elle/on
+function getReponseAltP2(v, sujetBrut, terminaison) {
+    if (!v.radicalAlt || v.pronominal) return '';
+    if (!['il','elle','on'].includes(sujetBrut)) return '';
+    return v.radicalAlt.replace(/-/g, '') + terminaison;
 }
 
 // Retourne la terminaison correcte selon le sujet
@@ -1868,9 +1879,10 @@ function genererPelotesP2(v, sujetBrut) {
 }
 
 function afficherPresent2(v) {
-    const cfg = CONFIG['present2'][serie];
-    if (cfg.mode === 'pelotes') afficherPresent2Pelotes(v);
-    else afficherPresent2Form(v);
+    const mode = modeQuestionCourante();
+    ppAfficherConsigne(mode, COULEUR_CONSIGNE_PRESENT);
+    if (mode === 'pelotes') afficherPresent2Pelotes(v);
+    else afficherPresent2Form(v, mode);
 }
 
 function afficherPresent2Pelotes(v) {
@@ -1897,7 +1909,8 @@ function afficherPresent2Pelotes(v) {
     let pelotes = genererPelotesP2(v, sujetBrut);
     if (CONFIG['present2'][serie].shuffle) pelotes = melangerTableau([...pelotes]);
 
-    const couleurP2 = v.groupe === 2 ? 'orange' : 'rouge';
+    // Couleur d'aide (orange 2e groupe / rouge 3e groupe) en 1-4, violet en 5-6
+    const couleurP2 = serie >= 5 ? 'violet-clair' : (v.groupe === 2 ? 'orange' : 'rouge');
     pelotes.forEach(p => {
         const btn = document.createElement('button');
         btn.className = `pelote-terminaison ${couleurP2}`;
@@ -1912,7 +1925,8 @@ function afficherPresent2Pelotes(v) {
     p2VoixTimer = setTimeout(() => { if (jeuActuel === 'present2') parler(sujet + ' ' + radicalNet + terminaison); }, 8000);
 }
 
-function afficherPresent2Form(v) {
+function afficherPresent2Form(v, mode) {
+    const modeT = (mode === 'form-terminaison');
     const zone = document.getElementById('zone-present2-form');
     zone.style.display = 'block';
 
@@ -1926,8 +1940,8 @@ function afficherPresent2Form(v) {
     zone.dataset.sujet        = sujet;
     zone.dataset.reponse      = radicalNet + terminaison;
     zone.dataset.terminaison  = terminaison;
-    zone.dataset.reponseAlt   = v.radicalAlt ? v.radicalAlt.replace(/-/g, '') + terminaison : '';
-    zone.dataset.modeTerminaison = (serie === 6) ? '1' : '0';
+    zone.dataset.reponseAlt   = getReponseAltP2(v, sujetBrut, terminaison);
+    zone.dataset.modeTerminaison = modeT ? '1' : '0';
 
     document.getElementById('p2-form-infinitif').innerText = v.infinitif;
 
@@ -1936,26 +1950,19 @@ function afficherPresent2Form(v) {
     inp.disabled = false;
     p2EssaiCount = 0;
 
-    if (serie === 6) {
+    if (modeT) {
         document.getElementById('p2-form-sujet').innerText = sujet + ' ' + radicalNet;
         inp.placeholder = '…';
         inp.style.width = '80px'; inp.style.fontSize = '28px'; inp.style.textAlign = 'center'; inp.style.padding = '12px 8px';
-        inp.focus();
-        parler(sujet + ' ' + radicalNet + terminaison);
-    } else if (serie >= 7) {
-        document.getElementById('p2-form-sujet').innerText = sujet;
-        inp.placeholder = 'conjugue…';
-        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.padding = '12px 15px';
-        inp.focus();
     } else {
         document.getElementById('p2-form-sujet').innerText = sujet;
         inp.placeholder = 'conjugue…';
-        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.padding = '12px 15px';
-        inp.focus();
+        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.textAlign = ''; inp.style.padding = '12px 15px';
     }
+    inp.focus();
     parler(v.infinitif);
     if (p2VoixTimer) clearTimeout(p2VoixTimer);
-    p2VoixTimer = setTimeout(() => { if (jeuActuel === 'present2') parler(sujet + ' ' + radicalNet + terminaison); }, serie >= 7 ? 11000 : 8000);
+    p2VoixTimer = setTimeout(() => { if (jeuActuel === 'present2') parler(sujet + ' ' + radicalNet + terminaison); }, modeT ? 8000 : 11000);
 }
 
 // ============================================================
@@ -2149,10 +2156,8 @@ function verifierP2Pelote(p, btn, zone) {
     if (p.correct) {
         btn.classList.add('correct-p2');
         msg.style.color = '#2ecc71';
-        msg.innerText   = '✓ Bravo !';
+        msg.innerText   = ajouterPointDemi(p2EssaiCount);
         document.getElementById('p2-conjugaison').innerText = `${sujet} ${radical}${terminaison}`;
-        scoreTotal++; scoreSerie++;
-        document.getElementById('total-score').innerText = scoreTotal;
         creerConfettis();
         parler(sujet + ' ' + radical + terminaison);
         setTimeout(prochain, 2000);
@@ -2190,24 +2195,22 @@ function validerP2Form() {
     const btnV  = document.getElementById('btn-valider-p2form');
     const modeT = zone.dataset.modeTerminaison === '1';
     const terminaison = zone.dataset.terminaison ? zone.dataset.terminaison.toLowerCase() : '';
+    const bonneAlt = zone.dataset.reponseAlt ? zone.dataset.reponseAlt.toLowerCase() : '';
 
+    // En mode terminaison, l'orthographe alternative porte sur le radical : la terminaison reste la même
     const bonneCompare = modeT ? terminaison : bonne;
-    const correct = rep === bonneCompare;
+    const correct = rep === bonneCompare || (!modeT && bonneAlt && rep === bonneAlt);
 
     if (correct) {
         inp.disabled  = true;
         btnV.disabled = true;
         msg.style.color = '#2ecc71';
-        msg.innerText   = '✓ Bravo !';
-        scoreTotal++; scoreSerie++;
-        document.getElementById('total-score').innerText = scoreTotal;
-        if (serie >= 6) {
-            afficherFormeComplete(
-                document.getElementById('p2-form-sujet'),
-                inp, btnV,
-                sujet + ' ' + bonne
-            );
-        }
+        msg.innerText   = ajouterPointDemi(p2EssaiCount);
+        afficherFormeComplete(
+            document.getElementById('p2-form-sujet'),
+            inp, btnV,
+            sujet + ' ' + bonne + (bonneAlt ? ` (ou ${bonneAlt})` : '')
+        );
         parler(sujet + ' ' + bonne);
         creerConfettis();
         setTimeout(() => {
@@ -2220,7 +2223,7 @@ function validerP2Form() {
             inp.disabled  = true;
             btnV.disabled = true;
             msg.style.color = '#e74c3c';
-            msg.innerText   = `✗ La réponse : ${sujet} ${bonne}`; setTimeout(fuzzJuju, 0);
+            msg.innerText   = `✗ La réponse : ${sujet} ${bonne}` + (bonneAlt ? ` (ou ${bonneAlt})` : ''); setTimeout(fuzzJuju, 0);
             parler(sujet + ' ' + bonne);
             setTimeout(() => { inp.disabled = false; btnV.disabled = false; prochain(); }, 2500);
         } else {
