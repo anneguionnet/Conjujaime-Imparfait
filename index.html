@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-20d — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-20g — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -558,7 +558,7 @@
 
 </div>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=3"></script>
 <script src="passesimple.js?v=1"></script>
 <script src="accents.js?v=10"></script>
 <script src="participepasse_jeu1.js?v=3"></script>
@@ -1837,6 +1837,23 @@ function getRadicalP2(v, sujetBrut) {
     return v.radical;
 }
 
+// Règle de sécurité FAIRE : ils/elles sont tirés pour faire et ses composés (→ font, défont…),
+// mais seulement si la fiche donne bien le pluriel en -ont (radicalPluriel "f-" + "ont").
+// Sinon, on retire ils/elles : aucun élève ne verra jamais « ils faient ».
+// Même sécurité pour être (sont) : pas de pluriel tant que la fiche ne le prévoit pas.
+function pluriel_FaireValide(v) {
+    return !!(v.radicalPluriel && v.terminaisons && v.terminaisons.split('|')[3] === 'ont');
+}
+function sujetsAutorises(v, defaut) {
+    let pool = v.sujetsPossibles || defaut;
+    const inf = (v.infinitif || '').toLowerCase();
+    const plurielImpossible =
+        (inf.endsWith('faire') && !pluriel_FaireValide(v)) ||
+        (inf === 'être' && !v.radicalPluriel);
+    if (plurielImpossible) pool = pool.filter(s => s !== 'ils' && s !== 'elles');
+    return pool.length ? pool : ['je','tu','il','elle'];
+}
+
 // Orthographe alternative (connaît/connait, plaît/plait) : seulement pour il/elle/on
 function getReponseAltP2(v, sujetBrut, terminaison) {
     if (!v.radicalAlt || v.pronominal) return '';
@@ -1873,6 +1890,15 @@ function genererPelotesP2(v, sujetBrut) {
     else if (cT && cT.startsWith('x')) { libS = '-x'; libT = '-t'; }
     else { libS = '-s'; libT = '-t'; }
 
+    // FAIRE et composés au pluriel : ils font → pelotes -t | -ent | -ont
+    if (bonneT === 'ont') {
+        return [
+            { text: '-t',   correct: false },
+            { text: '-ent', correct: false },
+            { text: '-ont', correct: true  },
+        ];
+    }
+
     return [
         { text: libS,   correct: bonneT === libS.replace('-','')   },
         { text: libT,   correct: bonneT === libT.replace('-','')   },
@@ -1891,7 +1917,7 @@ function afficherPresent2Pelotes(v) {
     const zone = document.getElementById('zone-present2-pelotes');
     zone.style.display = 'block';
 
-    const pool = v.sujetsPossibles || (v.pronominal ? ['je','tu','il','elle','ils','elles'] : ['je','tu','il','elle','ils','elles']);
+    const pool = sujetsAutorises(v, ['je','tu','il','elle','ils','elles']);
     const sujetBrut = pool[Math.floor(Math.random() * pool.length)];
     const radical    = getRadicalP2(v, sujetBrut);
     const sujet      = adapterSujet(sujetBrut, radical, v.hAspire);
@@ -1932,7 +1958,7 @@ function afficherPresent2Form(v, mode) {
     const zone = document.getElementById('zone-present2-form');
     zone.style.display = 'block';
 
-    const pool = v.sujetsPossibles || ['je','tu','il','elle','ils','elles'];
+    const pool = sujetsAutorises(v, ['je','tu','il','elle','ils','elles']);
     const sujetBrut  = pool[Math.floor(Math.random() * pool.length)];
     const radical    = getRadicalP2(v, sujetBrut);
     const sujet      = adapterSujet(sujetBrut, radical, v.hAspire);
@@ -2259,7 +2285,7 @@ function piocherPresentTous(cfg) {
 }
 
 function getSujetPT(v) {
-    const pool = v.sujetsPossibles || ['je','tu','il','elle','ils','elles'];
+    const pool = sujetsAutorises(v, ['je','tu','il','elle','ils','elles']);
     return pool[Math.floor(Math.random() * pool.length)];
 }
 
@@ -2356,6 +2382,15 @@ function genererPelotesPT(v, sujetBrut) {
         else
             pelotes = melangerTableau([{text:'-c',correct:false},{text:'-ent',correct:true},{text:'-t',correct:false}]);
     }
+    // Type FAIRE et composés (s|s|t|ont) : je fais, il fait, ils font
+    else if (cT && cT.split('|')[3] === 'ont') {
+        if (sujetBrut === 'je' || sujetBrut === 'tu')
+            pelotes = melangerTableau([{text:'-e',correct:false},{text:'-s',correct:true},{text:'-t',correct:false}]);
+        else if (sujetBrut === 'il' || sujetBrut === 'elle' || sujetBrut === 'on')
+            pelotes = melangerTableau([{text:'-e',correct:false},{text:'-t',correct:true},{text:'-ent',correct:false}]);
+        else
+            pelotes = melangerTableau([{text:'-ent',correct:false},{text:'-ont',correct:true},{text:'-t',correct:false}]);
+    }
     // Groupe 1
     else if (gr === 1) {
         if (sujetBrut === 'je')
@@ -2381,7 +2416,7 @@ function genererPelotesPT(v, sujetBrut) {
 
     // Séries 1-2 : ordre fixe (toujours le même rangement, -ent à droite) ; séries 3-6 : mélangées
     if (serie <= 2) {
-        const ORDRE_PT = ['e','es','s','x','cs','ds','ts','c','d','t','ent'];
+        const ORDRE_PT = ['e','es','s','x','cs','ds','ts','c','d','t','ent','ont'];
         const rang = p => ORDRE_PT.indexOf(p.text.replace(/-/g,''));
         pelotes = [...pelotes].sort((a, b) => rang(a) - rang(b));
     }
