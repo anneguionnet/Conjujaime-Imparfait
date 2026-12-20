@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Conju J'aime — index.html — version 2026-dec-20a — present1 : progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -698,15 +699,20 @@ const CONFIG = {
         7: { niv:[3,4],       g1:2, g2:2, g3:4, nb:8, opa:0   },
         8: { niv:[1,2,3,4],   g1:1, g2:3, g3:4, nb:8, opa:0   },
     },
+    // present1 — progression mixte (même modèle que PP et accents)
+    // Séries 1-2 : 3 pelotes, 3 terminaisons, 2 formes entières (ordre fixe)
+    // Séries 3-6 : 2 pelotes, 3 terminaisons, 3 formes entières (mélangées)
+    // Séries 7-8 : forme entière uniquement
+    // Pelotes : ordre fixe en 1-2, mélangées en 3-6 ; couleur d'aide en 1-4, violet en 5-6
     present1: {
-        1: { niv:[1,2],       mode:'pelotes', nb:8, opa:1   },
-        2: { niv:[1,2],       mode:'pelotes', nb:8, opa:1   },
-        3: { niv:[1,2,3],     mode:'pelotes', nb:8, opa:0.5 },
-        4: { niv:[2,3],       mode:'pelotes', nb:8, opa:0.3 },
-        5: { niv:[2,3],       mode:'pelotes', nb:8, opa:0.1 },
-        6: { niv:[2,3,4],     mode:'form',    nb:8, opa:1   },
-        7: { niv:[3,4],       mode:'form',    nb:8, opa:0.5 },
-        8: { niv:[1,2,3,4],   mode:'form',    nb:8, opa:0   },
+        1: { niv:[1,2],       mode:'pelotes',      nb:8, opa:1,   mix:{pelotes:3, terminaison:3, entiere:2}, mixFixe:true },
+        2: { niv:[1,2],       mode:'pelotes',      nb:8, opa:1,   mix:{pelotes:3, terminaison:3, entiere:2}, mixFixe:true },
+        3: { niv:[1,2,3],     mode:'pelotes',      nb:8, opa:0.5, mix:{pelotes:2, terminaison:3, entiere:3} },
+        4: { niv:[2,3],       mode:'pelotes',      nb:8, opa:0.3, mix:{pelotes:2, terminaison:3, entiere:3} },
+        5: { niv:[2,3],       mode:'pelotes',      nb:8, opa:0.1, mix:{pelotes:2, terminaison:3, entiere:3} },
+        6: { niv:[2,3,4],     mode:'pelotes',      nb:8, opa:1,   mix:{pelotes:2, terminaison:3, entiere:3} },
+        7: { niv:[3,4],       mode:'form-entiere', nb:8, opa:0.5 },
+        8: { niv:[1,2,3,4],   mode:'form-entiere', nb:8, opa:0   },
     },
     presentTous: {
         1: { niv:[1,2],   mode:'pelotes', nb:8, opa:1,    shuffle:false, g1:50, g2:25, g3:25 },
@@ -1142,7 +1148,7 @@ function chargerSerie() {
 
     verbesPioches = piocher(cfg);
 
-    if ((jeuActuel === 'accents1' || jeuActuel === 'accents2' || jeuActuel === 'participepasse1' || jeuActuel === 'participepasse2' || jeuActuel === 'participepasse3') && cfg.mix) {
+    if ((jeuActuel === 'accents1' || jeuActuel === 'accents2' || jeuActuel === 'participepasse1' || jeuActuel === 'participepasse2' || jeuActuel === 'participepasse3' || jeuActuel === 'present1') && cfg.mix) {
         const liste = [];
         for (let i = 0; i < (cfg.mix.pelotes || 0); i++) liste.push('pelotes');
         for (let i = 0; i < (cfg.mix.terminaison || 0); i++) liste.push('form-terminaison');
@@ -1683,10 +1689,28 @@ function afficherParticipe(v) {
     infVoixTimer = setTimeout(() => { if (jeuActuel === 'participe') parler(v.part); }, 11000);
 }
 
+// Mode de la question courante : liste mixte si la série en a une, sinon mode de la série
+function modeQuestionCourante() {
+    const cfg = getConfig();
+    return (cfg.mix && ppModesQuestions[qIndex]) ? ppModesQuestions[qIndex] : cfg.mode;
+}
+
+// Couleur des consignes du présent (bleu)
+const COULEUR_CONSIGNE_PRESENT = '#1f6fb2';
+
+// Demi-points (présent) : 1 point du premier coup, ½ point au 2e essai
+function ajouterPointDemi(nbErreurs) {
+    const pts = nbErreurs > 0 ? 0.5 : 1;
+    scoreSerie += pts; scoreTotal += pts;
+    document.getElementById('total-score').innerText = formatScore(scoreTotal);
+    return pts === 1 ? '✓ Bravo !' : '✓ Bravo ! (½ point)';
+}
+
 function afficherPresent(v) {
-    const cfg = CONFIG['present1'][serie];
-    if (cfg.mode === 'pelotes') afficherPresentPelotes(v);
-    else afficherPresentForm(v);
+    const mode = modeQuestionCourante();
+    ppAfficherConsigne(mode, COULEUR_CONSIGNE_PRESENT);
+    if (mode === 'pelotes') afficherPresentPelotes(v);
+    else afficherPresentForm(v, mode);
 }
 
 function afficherPresentPelotes(v) {
@@ -1714,10 +1738,12 @@ function afficherPresentPelotes(v) {
     const pelotesZone = document.getElementById('present-pelotes');
     pelotesZone.innerHTML = '';
     let terminaisons = ['e', 'es', 'ent'];
-    if (serie >= 4) terminaisons = melangerTableau([...terminaisons]);
+    // Ordre fixe en séries 1-2, mélangé ensuite ; couleur d'aide en 1-4, violet en 5-6
+    if (serie >= 3) terminaisons = melangerTableau([...terminaisons]);
+    const classeCouleur = serie >= 5 ? ' violet-clair' : '';
     terminaisons.forEach(t => {
         const btn = document.createElement('button');
-        btn.className = 'pelote-terminaison';
+        btn.className = 'pelote-terminaison' + classeCouleur;
         btn.textContent = t;
         btn.onclick = () => verifierTerminaison(t, btn, zone);
         pelotesZone.appendChild(btn);
@@ -1728,7 +1754,8 @@ function afficherPresentPelotes(v) {
     p1VoixTimer = setTimeout(() => { if (jeuActuel === 'present1') parler(sujet + ' ' + radicalNet + terminaison); }, 8000);
 }
 
-function afficherPresentForm(v) {
+function afficherPresentForm(v, mode) {
+    const modeT = (mode === 'form-terminaison');
     const zone = document.getElementById('zone-present-form');
     zone.style.display = 'block';
 
@@ -1747,8 +1774,8 @@ function afficherPresentForm(v) {
     zone.dataset.terminaison = terminaison;
     zone.dataset.reponse    = radicalNet + terminaison;
     zone.dataset.reponseAlt = radicalAlt ? radicalAlt.replace('-', '') + terminaison : '';
-    // En série 6, l'élève tape seulement la terminaison
-    zone.dataset.modeTerminaison = (serie === 6) ? '1' : '0';
+    // Mode terminaison : l'élève tape seulement la terminaison
+    zone.dataset.modeTerminaison = modeT ? '1' : '0';
 
     document.getElementById('form-infinitif').innerText = v.infinitif;
 
@@ -1757,25 +1784,19 @@ function afficherPresentForm(v) {
     inp.disabled = false;
     essai = 0;
 
-    if (serie === 6) {
+    if (modeT) {
         document.getElementById('form-sujet').innerText = sujet + ' ' + radicalNet;
         inp.placeholder = '…';
         inp.style.width = '80px'; inp.style.fontSize = '28px'; inp.style.textAlign = 'center'; inp.style.padding = '12px 8px';
-        inp.focus();
-    } else if (serie >= 7) {
-        document.getElementById('form-sujet').innerText = sujet;
-        inp.placeholder = 'conjugue…';
-        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.padding = '12px 15px';
-        inp.focus();
     } else {
         document.getElementById('form-sujet').innerText = sujet;
         inp.placeholder = 'conjugue…';
-        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.padding = '12px 15px';
-        inp.focus();
+        inp.style.width = '220px'; inp.style.fontSize = '22px'; inp.style.textAlign = ''; inp.style.padding = '12px 15px';
     }
+    inp.focus();
     parler(v.infinitif);
     if (p1VoixTimer) clearTimeout(p1VoixTimer);
-    p1VoixTimer = setTimeout(() => { if (jeuActuel === 'present1') parler(sujet + ' ' + radicalNet + terminaison); }, serie >= 7 ? 11000 : 8000);
+    p1VoixTimer = setTimeout(() => { if (jeuActuel === 'present1') parler(sujet + ' ' + radicalNet + terminaison); }, modeT ? 8000 : 11000);
 }
 
 function getRadicalPronominal(v, sujetBrut) {
@@ -2010,10 +2031,8 @@ function verifierTerminaison(term, btn, zone) {
     if (term === bonne) {
         btn.classList.add('correct');
         msg.style.color = '#2ecc71';
-        msg.innerText   = '✓ Bravo !';
+        msg.innerText   = ajouterPointDemi(zone.dataset.essai === '1' ? 1 : 0);
         document.getElementById('present-conjugaison').innerText = `${sujet} ${radical}${term}`;
-        scoreTotal++; scoreSerie++;
-        document.getElementById('total-score').innerText = scoreTotal;
         creerConfettis();
         parler(sujet + ' ' + radical + term);
         setTimeout(prochain, 2000);
@@ -2033,10 +2052,12 @@ function verifierTerminaison(term, btn, zone) {
         btn.classList.add('wrong');
         msg.style.color = '#e74c3c';
         msg.innerText   = '✗ Regarde bien le sujet'; setTimeout(fuzzJuju, 0);
-        document.querySelectorAll('.pelote-terminaison').forEach(b => {
-            if (b.textContent === '-' + bonne) b.classList.add('correct');
+        document.querySelectorAll('#present-pelotes .pelote-terminaison').forEach(b => {
+            if (b.textContent === bonne) b.classList.add('correct');
         });
-        setTimeout(prochain, 2000);
+        document.getElementById('present-conjugaison').innerText = `${sujet} ${radical}${bonne}`;
+        parler(sujet + ' ' + radical + bonne);
+        setTimeout(prochain, 2500);
     }
 }
 
@@ -2079,16 +2100,12 @@ function validerForm() {
         inp.disabled  = true;
         btnV.disabled = true;
         msg.style.color = '#2ecc71';
-        msg.innerText   = '✓ Bravo !';
-        scoreTotal++; scoreSerie++;
-        document.getElementById('total-score').innerText = scoreTotal;
-        if (serie >= 6) {
-            afficherFormeComplete(
-                document.getElementById('form-sujet'),
-                inp, btnV,
-                sujet + ' ' + bonne
-            );
-        }
+        msg.innerText   = ajouterPointDemi(essai);
+        afficherFormeComplete(
+            document.getElementById('form-sujet'),
+            inp, btnV,
+            sujet + ' ' + bonne
+        );
         parler(sujet + ' ' + bonne);
         creerConfettis();
         setTimeout(() => {
@@ -3388,9 +3405,10 @@ const PP_CONSIGNES = {
     'pelotes':          'Choisis la bonne terminaison',
     'form-terminaison': 'Écris la terminaison',
 };
-function ppAfficherConsigne(mode) {
+function ppAfficherConsigne(mode, couleur) {
     const el = document.getElementById('pp-consigne');
     el.innerText = PP_CONSIGNES[mode] || 'Écris la forme en entier';
+    el.style.color = couleur || '#7d2438'; // bordeaux par défaut (participe passé)
     el.style.display = 'block';
 }
 
