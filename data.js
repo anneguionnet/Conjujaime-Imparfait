@@ -1328,6 +1328,7 @@ const verbesPresent = [
           radicalIl: "se correspon",
           radicalPluriel: "se correspond",
           terminaisons: "ds|ds|d|ent",
+          sujetsPossibles: ['ils','elles'], // validé par Anne (déc. 2026)
         },
       {
   infinitif: "coudre",
@@ -1355,6 +1356,7 @@ radicalTu: "te décou-",
 radicalIl: "se décou-",
 radicalPluriel: "se décous-",
 terminaisons: "ds|ds|d|ent",
+          sujetsPossibles: ['il','elle','ils','elles'], // validé par Anne (déc. 2026)
         },
         {
           infinitif: "défendre",
@@ -1785,6 +1787,7 @@ terminaisons: "ds|ds|d|ent",
   radicalIl: "se répon",
   radicalPluriel: "se répond",
   terminaisons: "ds|ds|d|ent",
+          sujetsPossibles: ['ils','elles'], // validé par Anne (déc. 2026)
 },
         {
           infinitif: "reprendre",
@@ -1898,6 +1901,7 @@ terminaisons: "ds|ds|d|ent",
           radicalIl: "se ten",
           radicalPluriel: "se tend",
           terminaisons: "ds|ds|d|ent",
+          sujetsPossibles: ['il','elle','ils','elles'], // validé par Anne (déc. 2026)
         },
        {
   infinitif: "tondre",
@@ -2260,6 +2264,7 @@ terminaisons: "ds|ds|d|ent",
           radicalIl: "se transme",
           radicalPluriel: "se transmett",
           terminaisons: "ts|ts|t|ent",
+          sujetsPossibles: ['il','elle','ils','elles'], // validé par Anne (déc. 2026)
         },
         {
           infinitif: "advenir",

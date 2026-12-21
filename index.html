@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-20g — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-21b — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -558,7 +558,7 @@
 
 </div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script src="passesimple.js?v=1"></script>
 <script src="accents.js?v=10"></script>
 <script src="participepasse_jeu1.js?v=3"></script>
@@ -2337,7 +2337,11 @@ function couleurPelotePT(text, groupe, s) {
     const t = text.replace(/-/g, '').toLowerCase();
     if (t === 'e' || t === 'es') return 'vert';
     if (t === 'ent') return 'violet-clair';
-    // -s, -t, -ds, -ts, -d → pêche (2e et 3e groupe)
+    // -s, -t, -ds, -ts, -d… : couleur du groupe du verbe, comme dans le jeu 2
+    // (orange = 2e groupe, rouge = 3e groupe). Pour un verbe du 1er groupe,
+    // ces pelotes sont des pièges : elles restent pêche.
+    if (groupe === 2) return 'orange';
+    if (groupe === 3) return 'rouge';
     return 'peche';
 }
 
