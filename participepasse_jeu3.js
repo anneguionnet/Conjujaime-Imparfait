@@ -105,7 +105,6 @@ const verbesPP_jeu3 = [
   {"inf":"ressemeler","rad":"ressemel","cible":"e","niveau":"difficile","source":"jeu1","psGroupe":"A","psJe":"ressemelai","gr":1},
   {"inf":"s'arrêter","rad":"arrêt","cible":"e","niveau":"facile","source":"jeu1","psGroupe":"A","psJe":"m'arrêtai","gr":1},
   {"inf":"se dévouer","rad":"dévou","cible":"e","niveau":"difficile","source":"jeu1","psGroupe":"A","psJe":"me dévouai","gr":1},
-  {"inf":"se frayer","rad":"fray","cible":"e","niveau":"difficile","source":"jeu1","psGroupe":"A","psJe":"me frayai","gr":1},
   {"inf":"secouer","rad":"secou","cible":"e","niveau":"facile","source":"jeu1","psGroupe":"A","psJe":"secouai","gr":1},
   {"inf":"soudoyer","rad":"soudoy","cible":"e","niveau":"difficile","source":"jeu1","psGroupe":"A","psJe":"soudoyai","gr":1},
   {"inf":"souffler","rad":"souffl","cible":"e","niveau":"facile","source":"jeu1","psGroupe":"A","psJe":"soufflai","gr":1},

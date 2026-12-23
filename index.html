@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-23b — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-23e — 23e : saisie, apostrophe ’ = ' et espace accepté à la place de l'apostrophe d'élision (tous les jeux à saisie sauf infinitif et accents) — 23d : jeu 3 du PP, je/tu + être : féminin accepté (enhardi(e)) ; elle + être : terminaison et pelotes au féminin (-ie) — 23c : se frayer supprimé (participepasse_jeu1.js et jeu3.js v=6) — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -561,9 +561,9 @@
 <script src="data.js?v=4"></script>
 <script src="passesimple.js?v=1"></script>
 <script src="accents.js?v=10"></script>
-<script src="participepasse_jeu1.js?v=5"></script>
+<script src="participepasse_jeu1.js?v=6"></script>
 <script src="participepasse_jeu2.js?v=5"></script>
-<script src="participepasse_jeu3.js?v=5"></script>
+<script src="participepasse_jeu3.js?v=6"></script>
 <script src="verbesImparfait_gd.js?v=1"></script>
 <script src="dataFuturCondi.js?v=1"></script>
 <script src="verbesImparfaitPron.js?v=1"></script>
@@ -641,6 +641,21 @@ function creerConfettis() {
         document.body.appendChild(c);
         setTimeout(() => c.remove(), 3000);
     }
+}
+
+// Saisie de l'élève : on compare des formes « nettoyées »
+//  - majuscules, espaces en trop et accents composés (NFC) ignorés
+//  - apostrophe courbe de l'iPhone (’) = apostrophe droite (')
+//  - un espace à la place de l'apostrophe d'élision est accepté :
+//    « m enhardis » = « m'enhardis », « t étais » = « t'étais », « qu elle » = « qu'elle »
+//    (seulement après j, m, t, s, l, d, n, c ou qu, devant une voyelle ou un h)
+function normaliserSaisie(txt) {
+    if (!txt) return '';
+    return String(txt).normalize('NFC').toLowerCase().trim()
+        .replace(/[’‘ʼ`´]/g, "'")
+        .replace(/\s+/g, ' ')
+        .replace(/'\s+/g, "'")
+        .replace(/(^|\s)(qu|[jmtsldnc]) (?=[aeiouyàâäéèêëîïôöùûüœh])/g, "$1$2'");
 }
 
 function melangerTableau(arr) {
@@ -2113,14 +2128,14 @@ function validerForm() {
     if (p1VoixTimer) { clearTimeout(p1VoixTimer); p1VoixTimer = null; }
     const zone    = document.getElementById('zone-present-form');
     const inp     = document.getElementById('form-input');
-    const rep     = inp.value.trim().toLowerCase();
+    const rep     = normaliserSaisie(inp.value);
     const sujet   = zone.dataset.sujet;
     const msg     = document.getElementById('msg-zone');
     const btnV    = document.getElementById('btn-valider-form');
     const modeT   = zone.dataset.modeTerminaison === '1'; // série 6 : terminaison seule
 
-    const bonne    = zone.dataset.reponse.toLowerCase();
-    const bonneAlt = zone.dataset.reponseAlt ? zone.dataset.reponseAlt.toLowerCase() : null;
+    const bonne    = normaliserSaisie(zone.dataset.reponse);
+    const bonneAlt = zone.dataset.reponseAlt ? normaliserSaisie(zone.dataset.reponseAlt) : null;
     const terminaison = zone.dataset.terminaison ? zone.dataset.terminaison.toLowerCase() : '';
     const termAlt  = bonneAlt ? bonneAlt.replace(bonne.slice(0, bonne.length - terminaison.length), '') : '';
 
@@ -2216,14 +2231,14 @@ function validerP2Form() {
     if (p2VoixTimer) { clearTimeout(p2VoixTimer); p2VoixTimer = null; }
     const zone  = document.getElementById('zone-present2-form');
     const inp   = document.getElementById('p2-form-input');
-    const rep   = inp.value.trim().toLowerCase();
-    const bonne = zone.dataset.reponse.toLowerCase();
+    const rep   = normaliserSaisie(inp.value);
+    const bonne = normaliserSaisie(zone.dataset.reponse);
     const sujet = zone.dataset.sujet;
     const msg   = document.getElementById('msg-zone');
     const btnV  = document.getElementById('btn-valider-p2form');
     const modeT = zone.dataset.modeTerminaison === '1';
     const terminaison = zone.dataset.terminaison ? zone.dataset.terminaison.toLowerCase() : '';
-    const bonneAlt = zone.dataset.reponseAlt ? zone.dataset.reponseAlt.toLowerCase() : '';
+    const bonneAlt = zone.dataset.reponseAlt ? normaliserSaisie(zone.dataset.reponseAlt) : '';
 
     // En mode terminaison, l'orthographe alternative porte sur le radical : la terminaison reste la même
     const bonneCompare = modeT ? terminaison : bonne;
@@ -2565,9 +2580,9 @@ function validerPTForm() {
     if (ptVoixTimer) { clearTimeout(ptVoixTimer); ptVoixTimer = null; }
     const zone     = document.getElementById('zone-presenttous-form');
     const inp      = document.getElementById('pt-form-input');
-    const rep      = inp.value.trim().toLowerCase();
-    const bonne    = zone.dataset.reponse.toLowerCase();
-    const bonneAlt = zone.dataset.reponseAlt ? zone.dataset.reponseAlt.toLowerCase() : '';
+    const rep      = normaliserSaisie(inp.value);
+    const bonne    = normaliserSaisie(zone.dataset.reponse);
+    const bonneAlt = zone.dataset.reponseAlt ? normaliserSaisie(zone.dataset.reponseAlt) : '';
     const sujet    = zone.dataset.sujet;
     const msg      = document.getElementById('msg-zone');
     const btnV     = document.getElementById('btn-valider-ptform');
@@ -2935,8 +2950,8 @@ function validerPSPelote(termChoisie, correct, btn, zone) {
 function validerPSForm() {
     const zone    = document.getElementById('zone-imparfait-form');
     const input   = document.getElementById('imp-form-input');
-    const reponse = input.value.trim().toLowerCase();
-    const bonne   = (zone.dataset.reponse || '').toLowerCase();
+    const reponse = normaliserSaisie(input.value);
+    const bonne   = normaliserSaisie(zone.dataset.reponse);
     const msg     = document.getElementById('msg-zone');
     const formeComplete = zone.dataset.formeComplete;
 
@@ -3162,6 +3177,10 @@ function afficherPP3(v) {
     let sujetAff = { je:'Je', tu:'Tu', elle:'Elle' }[sujet];
 
     let terminaisonCorrecte, radicalAffiche, prefixeAffiche, reponseAttendueEntiere, motCompletRevele;
+    // Accord avec être (pronominaux, aller, naître…) :
+    //  - elle : féminin obligatoire (-ie, -ée, -ise…)
+    //  - je / tu : masculin OU féminin acceptés (le genre de je/tu est inconnu)
+    let accordElle = false, terminaisonAlt = '', reponseEntiereAlt = '', motParle = '';
 
     if (type === 'ps') {
         const formePS = pp3FormePS(v, sujet);
@@ -3177,17 +3196,23 @@ function afficherPP3(v) {
                   : PP3_ETRE_ONLY.has(v.inf) ? PP3_ETRE[sujet][type]
                   : PP3_AVOIR[sujet][type];
         const participe = pp3Motcomplet(v) + (estEtreType ? PP3_AGREE[sujet] : '');
-        terminaisonCorrecte = pp3Terminaison(v);
+        const accordJeTu = estEtreType && (sujet === 'je' || sujet === 'tu');
+        accordElle = estEtreType && sujet === 'elle';
+        terminaisonCorrecte = pp3Terminaison(v) + (accordElle ? 'e' : '');   // elle s'est enhardi-ie
+        terminaisonAlt = accordJeTu ? pp3Terminaison(v) + 'e' : '';          // je me suis enhardi-i ou -ie
         radicalAffiche = v.rad;
         prefixeAffiche = aux;                       // "J'aurais" (pelotes / mini-form)
         reponseAttendueEntiere = participe;          // l'eleve ne tape que "employé"
-        motCompletRevele = aux + ' ' + participe;    // "J'aurais employé"
+        motParle = aux + ' ' + participe;            // ce que dit la voix
+        motCompletRevele = motParle + (accordJeTu ? '(e)' : '');   // "Je me suis enhardi(e)"
 
         // Decoupage sujet seul / reste de l'auxiliaire, pour la form complete uniquement
         const [sujetSeulAux, resteAux] = pp3SplitAux(aux);
         var sujetSeulEntiere = sujetSeulAux;
         var reponseEntiereComplete = resteAux + ' ' + participe; // "aurais employé" / "aie employé"
+        reponseEntiereAlt = accordJeTu ? reponseEntiereComplete + 'e' : '';  // "suis enhardie"
     }
+    if (!motParle) motParle = motCompletRevele;
 
     if (mode === 'pelotes') {
         document.getElementById('zone-imparfait-form').style.display = 'none';
@@ -3195,6 +3220,7 @@ function afficherPP3(v) {
         const zone = document.getElementById('zone-pp3-pelotes');
         zone.style.display = 'block';
         zone.dataset.motComplet = motCompletRevele;
+        zone.dataset.motParle = motParle;
         zone.dataset.bonne = terminaisonCorrecte;
 
         document.getElementById('pp3-pelotes-contexte').innerText = contexte;
@@ -3238,11 +3264,20 @@ function afficherPP3(v) {
             };
             const [p1, p2] = (PP3_PIEGES[v.cible] || (() => ['i','is']))();
             const texteFor = c => c === 'û' ? 'û' : (PP3_AFFICHAGE[c] || c);
-            choix = melangerTableau([
-                { text:'-'+texteFor(v.cible), code:v.cible, correct:true },
-                { text:'-'+texteFor(p1), code:p1, correct:false },
-                { text:'-'+texteFor(p2), code:p2, correct:false },
-            ]);
+            if (accordElle) {
+                // elle + être : la bonne pelote est au féminin, le masculin devient un piège
+                choix = melangerTableau([
+                    { text:'-'+texteFor(v.cible)+'e', code:v.cible, correct:true },
+                    { text:'-'+texteFor(v.cible),     code:'masc',  correct:false },
+                    { text:'-'+texteFor(p1)+'e',      code:p1,      correct:false },
+                ]);
+            } else {
+                choix = melangerTableau([
+                    { text:'-'+texteFor(v.cible), code:v.cible, correct:true },
+                    { text:'-'+texteFor(p1), code:p1, correct:false },
+                    { text:'-'+texteFor(p2), code:p2, correct:false },
+                ]);
+            }
         }
         const pzone = document.getElementById('pp3-pelotes-zone');
         pzone.innerHTML = '';
@@ -3259,6 +3294,7 @@ function afficherPP3(v) {
         const zone = document.getElementById('zone-imparfait-form');
         zone.style.display = 'block';
         zone.dataset.motComplet = motCompletRevele;
+        zone.dataset.motParle = motParle;
 
         document.getElementById('imp-form-infinitif').innerText = contexte;
         document.getElementById('imp-form-indice').innerHTML = '';
@@ -3278,6 +3314,7 @@ function afficherPP3(v) {
             input.style.fontSize = '26px';
             input.style.textAlign = 'center';
             zone.dataset.reponse = terminaisonCorrecte;
+            zone.dataset.reponseAlt = terminaisonAlt;       // je/tu + être : féminin accepté
         } else {
             const sujetEntiere = (type === 'ps') ? prefixeAffiche : sujetSeulEntiere;
             const reponseEntiere = (type === 'ps') ? reponseAttendueEntiere : reponseEntiereComplete;
@@ -3287,10 +3324,11 @@ function afficherPP3(v) {
             input.style.fontSize = '22px';
             input.style.textAlign = 'left';
             zone.dataset.reponse = reponseEntiere;
+            zone.dataset.reponseAlt = (type === 'ps') ? '' : reponseEntiereAlt;   // je/tu + être : féminin accepté
         }
     }
     parler(v.inf);
-    ppVoixTimer = setTimeout(() => { parler(motCompletRevele); }, 10000);
+    ppVoixTimer = setTimeout(() => { parler(motParle); }, 10000);
 }
 
 function validerPP3Pelote(correct, btn, zone, v) {
@@ -3307,7 +3345,7 @@ function validerPP3Pelote(correct, btn, zone, v) {
             pp3TaillePolice(elR, zone.dataset.motComplet);
             elR.innerHTML = `<span style="color:#1e5631; font-weight:bold;">${zone.dataset.motComplet}</span>`;
         }
-        parler(zone.dataset.motComplet);
+        parler(zone.dataset.motParle || zone.dataset.motComplet);
         setTimeout(prochain, 2400);
     } else {
         btn.style.outline = '3px solid #e74c3c';
@@ -3325,7 +3363,7 @@ function validerPP3Pelote(correct, btn, zone, v) {
                 pp3TaillePolice(elR2, zone.dataset.motComplet);
                 elR2.innerHTML = `<span style="color:#1e5631; font-weight:bold;">${zone.dataset.motComplet}</span>`;
             }
-            parler(zone.dataset.motComplet);
+            parler(zone.dataset.motParle || zone.dataset.motComplet);
             setTimeout(prochain, 2400);
         }
     }
@@ -4093,13 +4131,18 @@ function validerPPForm() {
     if (ppVoixTimer) { clearTimeout(ppVoixTimer); ppVoixTimer = null; }
     const zone    = document.getElementById('zone-imparfait-form');
     const input   = document.getElementById('imp-form-input');
-    const reponse = input.value.trim().toLowerCase().normalize('NFC');
-    const bonne   = (zone.dataset.reponse || '').toLowerCase().normalize('NFC');
+    const reponse = normaliserSaisie(input.value);
+    const bonne   = normaliserSaisie(zone.dataset.reponse);
     const msg     = document.getElementById('msg-zone');
     const motComplet = zone.dataset.motComplet;
     const v = verbesPioches[qIndex];
+    // Jeu 3 : je/tu + être, le féminin est aussi accepté (enhardi / enhardie)
+    const bonneAlt = (jeuActuel === 'participepasse3' && zone.dataset.reponseAlt)
+        ? normaliserSaisie(zone.dataset.reponseAlt) : '';
+    const estAlt = bonneAlt && reponse === bonneAlt;
+    const motParlePP3 = (zone.dataset.motParle || motComplet) + (estAlt ? 'e' : '');
 
-    if (reponse === bonne) {
+    if (reponse === bonne || estAlt) {
         if (ppFormLocked) return;
         ppFormLocked = true;
         msg.style.color = '#2ecc71';
@@ -4117,7 +4160,7 @@ function validerPPForm() {
             }
         }
         input.style.display = 'none';
-        parler(jeuActuel === 'participepasse3' ? motComplet : phraseParleePP(v));
+        parler(jeuActuel === 'participepasse3' ? motParlePP3 : phraseParleePP(v));
         setTimeout(() => {
             input.value = '';
             input.disabled = false;
@@ -4141,7 +4184,7 @@ function validerPPForm() {
             setTimeout(fuzzJuju, 0);
             input.disabled = true;
             document.getElementById('btn-valider-impform').style.display = 'none';
-            parler(jeuActuel === 'participepasse3' ? motComplet : phraseParleePP(v));
+            parler(jeuActuel === 'participepasse3' ? motParlePP3 : phraseParleePP(v));
             setTimeout(prochain, 2600);
         }
     }
@@ -4436,7 +4479,7 @@ function validerFutForm() {
     const modeT  = zone.dataset.modeTerminaison === '1';
     const v      = verbesPioches[qIndex];
     const input  = document.getElementById('imp-form-input');
-    const reponse = input.value.trim().toLowerCase();
+    const reponse = normaliserSaisie(input.value);
     const msg    = document.getElementById('msg-zone');
 
     const radical    = zone.dataset.radical  || getRadicalFut(v, sujet);
@@ -4448,7 +4491,7 @@ function validerFutForm() {
     const formesAlt = (v ? v.radicalFutAlt || [] : []).map(r => modeT ? bonneTerminaison : r + bonneTerminaison);
     const formeComplete = sujetAff + ' ' + radical + bonneTerminaison;
 
-    if (reponse === formeCorrecte || formesAlt.includes(reponse)) {
+    if (reponse === normaliserSaisie(formeCorrecte) || formesAlt.map(normaliserSaisie).includes(reponse)) {
         if (futFormLocked) return;
         futFormLocked = true;
         msg.style.color = '#2ecc71';
@@ -4630,7 +4673,7 @@ function validerImpForm() {
     const modeT  = zone.dataset.modeTerminaison === '1';
     const v      = verbesPioches[qIndex];
     const input  = document.getElementById('imp-form-input');
-    const reponse = input.value.trim().toLowerCase();
+    const reponse = normaliserSaisie(input.value);
     const msg    = document.getElementById('msg-zone');
 
     const radical = getRadicalImp(v, sujet);
@@ -4640,7 +4683,7 @@ function validerImpForm() {
     const sujetAff = adapterSujet(sujet, radical, v.hAspire);
     const formeComplete = sujetAff + ' ' + radicalNet + bonneTerminaison;
 
-    if (reponse === formeCorrecte) {
+    if (reponse === normaliserSaisie(formeCorrecte)) {
         if (impFormLocked) return;
         impFormLocked = true;
         msg.style.color = '#2ecc71';
@@ -5173,9 +5216,9 @@ function validerSPForm() {
     const zone     = document.getElementById('zone-sp-form');
     const inp      = document.getElementById('sp-form-input');
     if (spVoixTimer) { clearTimeout(spVoixTimer); spVoixTimer = null; }
-    const rep      = inp.value.trim().toLowerCase();
-    const bonne    = zone.dataset.reponse.toLowerCase();
-    const bonneAlt = zone.dataset.reponseAlt ? zone.dataset.reponseAlt.toLowerCase() : '';
+    const rep      = normaliserSaisie(inp.value);
+    const bonne    = normaliserSaisie(zone.dataset.reponse);
+    const bonneAlt = zone.dataset.reponseAlt ? normaliserSaisie(zone.dataset.reponseAlt) : '';
     const sujetAff = zone.dataset.sujetAff;
     const terminaison = zone.dataset.terminaison.toLowerCase();
     const modeT    = zone.dataset.modeTerminaison === '1';

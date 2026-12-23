@@ -106,7 +106,6 @@ const verbesPP_jeu1 = [
   {"inf":"ressemeler","rad":"ressemel","cible":"e","ex":["tu aurais ressemelé - Conditionnel passé"],"niveau":"difficile","gr":1},
   {"inf":"s'arrêter","rad":"arrêt","cible":"e","ex":["elle s'est arrêtée - Passé composé"],"niveau":"facile","gr":1},
   {"inf":"se dévouer","rad":"dévou","cible":"e","ex":["vous vous serez dévoués - Futur antérieur"],"niveau":"difficile","gr":1},
-  {"inf":"se frayer","rad":"fray","cible":"e","ex":["que tu te sois frayé un chemin - Subjonctif passé"],"niveau":"difficile","gr":1},
   {"inf":"secouer","rad":"secou","cible":"e","ex":["elle avait secoué - Plus-que-parfait"],"niveau":"facile","gr":1},
   {"inf":"soudoyer","rad":"soudoy","cible":"e","ex":["vous auriez soudoyé - Conditionnel passé"],"niveau":"difficile","gr":1},
   {"inf":"souffler","rad":"souffl","cible":"e","ex":["tu as soufflé - Passé composé"],"niveau":"facile","gr":1},
