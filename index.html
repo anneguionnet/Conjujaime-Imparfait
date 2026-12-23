@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-21c — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-23b — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -561,9 +561,9 @@
 <script src="data.js?v=4"></script>
 <script src="passesimple.js?v=1"></script>
 <script src="accents.js?v=10"></script>
-<script src="participepasse_jeu1.js?v=3"></script>
-<script src="participepasse_jeu2.js?v=4"></script>
-<script src="participepasse_jeu3.js?v=3"></script>
+<script src="participepasse_jeu1.js?v=5"></script>
+<script src="participepasse_jeu2.js?v=5"></script>
+<script src="participepasse_jeu3.js?v=5"></script>
 <script src="verbesImparfait_gd.js?v=1"></script>
 <script src="dataFuturCondi.js?v=1"></script>
 <script src="verbesImparfaitPron.js?v=1"></script>
@@ -3244,14 +3244,11 @@ function afficherPP3(v) {
                 { text:'-'+texteFor(p2), code:p2, correct:false },
             ]);
         }
-        const couleurs = { ai:'#a13a52', é:'#7d2438', e:'#a13a52', i:'#7d2438', u:'#5c1a2a', 'û':'#5c1a2a',
-                            is:'#a13a52', it:'#7d2438', int:'#5c1a2a', ait:'#8c2f45', us:'#4a1420', ut:'#4a1420', ert:'#6b1530' };
         const pzone = document.getElementById('pp3-pelotes-zone');
         pzone.innerHTML = '';
         choix.forEach(c => {
             const btn = document.createElement('button');
-            btn.className = 'pelote-terminaison';
-            btn.style.background = couleurs[c.code] || '#7d2438';
+            btn.className = 'pelote-terminaison ' + classePelotePP(v);
             btn.innerText = c.text;
             btn.onclick = () => validerPP3Pelote(c.correct, btn, zone, v);
             pzone.appendChild(btn);
@@ -3373,13 +3370,11 @@ function afficherPP2(v) {
                 { text: '-' + autres[1], code: autres[1], correct: false },
             ]);
         }
-        const couleurs = { is:'#a13a52', it:'#7d2438', int:'#5c1a2a', ait:'#8c2f45', us:'#4a1420', u:'#8c2f45', ert:'#6b1530' };
         const pzone = document.getElementById('pp2-pelotes-zone');
         pzone.innerHTML = '';
         pelotes.forEach(p => {
             const btn = document.createElement('button');
-            btn.className = 'pelote-terminaison';
-            btn.style.background = couleurs[p.code] || '#7d2438';
+            btn.className = 'pelote-terminaison ' + classePelotePP(v);
             btn.innerText = p.text;
             btn.onclick = () => validerPP2Pelote(p.code, p.correct, btn, zone, v);
             pzone.appendChild(btn);
@@ -3471,6 +3466,13 @@ function ppAfficherConsigne(mode, couleur) {
     el.innerText = PP_CONSIGNES[mode] || 'Écris la forme en entier';
     el.style.color = couleur || '#7d2438'; // bordeaux par défaut (participe passé)
     el.style.display = 'block';
+}
+
+// Couleur des pelotes du participe passé (jeux 1, 2, 3) : couleur du groupe du verbe
+// (champ gr des fichiers participepasse_jeuX.js) en séries 1-4, violet en séries 5-6
+function classePelotePP(v) {
+    if (serie >= 5) return 'violet-clair';
+    return { 1:'vert', 2:'orange', 3:'rouge' }[v.gr] || 'rouge';
 }
 
 // Demi-points : 1 point du premier coup, ½ point au 2e essai
@@ -4008,14 +4010,12 @@ function afficherPP1(v) {
                 { text: '-' + affichage[autres[1]], code: autres[1], correct: false },
             ]);
         }
-        const couleurs = { e:'#a13a52', i:'#7d2438', u:'#5c1a2a', 'û':'#4a1420', 'u2':'#8c2f45', is:'#a13a52' };
         const pzone = document.getElementById('pp1-pelotes-zone');
         pzone.innerHTML = '';
         pelotes.forEach(p => {
             const btn = document.createElement('button');
-            btn.className = 'pelote-terminaison';
+            btn.className = 'pelote-terminaison ' + classePelotePP(v);
             const term = p.code;
-            btn.style.background = couleurs[term] || '#7d2438';
             btn.innerText = p.text;
             btn.onclick = () => validerPP1Pelote(term, p.correct, btn, zone, v);
             pzone.appendChild(btn);
