@@ -189,18 +189,6 @@ const verbesImparfaitPron2 = [
   radicalVous: "vous bonifi-",
 },
 {
-  infinitif: "se frayer",
-  groupe: 1,
-  niveau: 4,
-  pronominal: true,
-  radicalJe: "me fray-",
-  radicalTu: "te fray-",
-  radicalIl: "se fray-",
-  radicalPluriel: "se fray-",
-  radicalNous: "nous fray-",
-  radicalVous: "vous fray-",
-},
-{
   infinitif: "se méfier",
   groupe: 1,
   niveau: 2,

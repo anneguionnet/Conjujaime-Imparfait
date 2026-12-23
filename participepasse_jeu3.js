@@ -305,7 +305,7 @@ const verbesPP_jeu3 = [
   {"inf":"prescrire","rad":"prescr","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"prescrivis","psTu":"prescrivis","psElle":"prescrivit","gr":3},
   {"inf":"produire","rad":"produ","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"produisis","psTu":"produisis","psElle":"produisit","gr":3},
   {"inf":"proscrire","rad":"proscr","cible":"it","niveau":"difficile","source":"jeu2","psGroupe":"I3","psJe":"proscrivis","psTu":"proscrivis","psElle":"proscrivit","gr":3},
-  {"inf":"reconstruire","rad":"reconstru","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"recontruisis","psTu":"recontruisis","psElle":"recontruisit","gr":3},
+  {"inf":"reconstruire","rad":"reconstru","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"reconstruisis","psTu":"reconstruisis","psElle":"reconstruisit","gr":3},
   {"inf":"recuire","rad":"recu","cible":"it","niveau":"difficile","source":"jeu2","psGroupe":"I3","psJe":"recuisis","psTu":"recuisis","psElle":"recuisit","gr":3},
   {"inf":"redire","rad":"red","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"redis","psTu":"redis","psElle":"redit","gr":3},
   {"inf":"refaire","rad":"ref","cible":"ait","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"refis","psTu":"refis","psElle":"refit","gr":3},

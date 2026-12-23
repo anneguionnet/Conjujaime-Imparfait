@@ -192,12 +192,6 @@ const verbesImparfait1 = [
     radicalImp: "vou-",
   },
   {
-    infinitif: "abattre",
-    groupe: 3,
-    niveau: 2,
-    radicalImp: "abattr-",
-  },
-  {
     infinitif: "accourir",
     groupe: 3,
     niveau: 3,
@@ -214,12 +208,6 @@ const verbesImparfait1 = [
     groupe: 3,
     niveau: 3,
     radicalImp: "apercev-",
-  },
-  {
-    infinitif: "apprendre",
-    groupe: 3,
-    niveau: 2,
-    radicalImp: "appren-",
   },
   {
     infinitif: "attendre",
@@ -257,11 +245,11 @@ const verbesImparfait1 = [
     niveau: 3,
     radicalImp: "combatt-",
   },
-  {
-    infinitif: "comprendre",
+ {
+    infinitif: "abattre",
     groupe: 3,
     niveau: 2,
-    radicalImp: "compren-",
+    radicalImp: "abatt-",
   },
   {
     infinitif: "conclure",
@@ -384,12 +372,6 @@ const verbesImparfait1 = [
     radicalImp: "démord-",
   },
   {
-    infinitif: "départir",
-    groupe: 3,
-    niveau: 4,
-    radicalImp: "départ-",
-  },
-  {
     infinitif: "dépendre",
     groupe: 3,
     niveau: 3,
@@ -418,12 +400,6 @@ const verbesImparfait1 = [
     groupe: 3,
     niveau: 2,
     radicalImp: "entend-",
-  },
-  {
-    infinitif: "entreprendre",
-    groupe: 3,
-    niveau: 3,
-    radicalImp: "entrepren-",
   },
   {
     infinitif: "entretenir",
@@ -540,12 +516,6 @@ const verbesImparfait1 = [
     groupe: 3,
     niveau: 2,
     radicalImp: "pouv-",
-  },
-  {
-    infinitif: "prendre",
-    groupe: 3,
-    niveau: 1,
-    radicalImp: "pren-",
   },
   {
     infinitif: "prescrire",
@@ -675,12 +645,6 @@ const verbesImparfait1 = [
     radicalImp: "répand-",
   },
   {
-    infinitif: "répartir",
-    groupe: 3,
-    niveau: 3,
-    radicalImp: "répart-",
-  },
-  {
     infinitif: "répondre",
     groupe: 3,
     niveau: 1,
@@ -723,12 +687,6 @@ const verbesImparfait1 = [
     radicalImp: "souten-",
   },
   {
-    infinitif: "subvenir",
-    groupe: 3,
-    niveau: 4,
-    radicalImp: "subven-",
-  },
-  {
     infinitif: "suivre",
     groupe: 3,
     niveau: 2,
@@ -739,12 +697,6 @@ const verbesImparfait1 = [
     groupe: 3,
     niveau: 3,
     radicalImp: "surpren-",
-  },
-  {
-    infinitif: "survenir",
-    groupe: 3,
-    niveau: 3,
-    radicalImp: "surven-",
   },
   {
     infinitif: "survivre",
@@ -806,6 +758,18 @@ const verbesImparfait1 = [
     niveau: 2,
     radicalImp: "voul-",
   },
+ {
+    infinitif: "survenir",
+    groupe: 3,
+    niveau: 3,
+    radicalImp: "surven-",
+  },
+ {
+    infinitif: "subvenir",
+    groupe: 3,
+    niveau: 4,
+    radicalImp: "subven-",
+  },
   // --- Verbes en -GUER (u toujours présent, réguliers) ---
   { infinitif: "conjuguer",  groupe: 1, niveau: 1, radicalImp: "conjugu-" },
   { infinitif: "fatiguer",   groupe: 1, niveau: 1, radicalImp: "fatigu-" },
@@ -822,7 +786,31 @@ const verbesImparfait1 = [
 ];
 
 const verbesImparfait2 = [
-  {
+ {
+    infinitif: "prendre",
+    groupe: 3,
+    niveau: 1,
+    radicalImp: "pren-",
+  }, 
+{
+    infinitif: "entreprendre",
+    groupe: 3,
+    niveau: 3,
+    radicalImp: "entrepren-",
+  }, 
+ {
+    infinitif: "comprendre",
+    groupe: 3,
+    niveau: 2,
+    radicalImp: "compren-",
+  },
+ {
+    infinitif: "apprendre",
+    groupe: 3,
+    niveau: 2,
+    radicalImp: "appren-",
+  }, 
+ {
     infinitif: "aboyer",
     groupe: 1,
     niveau: 2,
@@ -1621,13 +1609,6 @@ const verbesImparfait2 = [
     radicalImp: "bondiss-",
   },
   {
-    infinitif: "bruire",
-    groupe: 2,
-    niveau: 4,
-    radicalImp: "bruiss-",
-sujetsPossibles: ["il", "elle", "ils", "elles"],
-  },
-  {
     infinitif: "brunir",
     groupe: 2,
     niveau: 2,
@@ -2174,7 +2155,7 @@ sujetsPossibles: ["il", "elle", "ils", "elles"],
     infinitif: "reconstruire",
     groupe: 3,
     niveau: 4,
-    radicalImp: "recontruis-",
+    radicalImp: "reconstruis-",
   },
   {
     infinitif: "recoudre",
@@ -2235,12 +2216,6 @@ sujetsPossibles: ["il", "elle", "ils", "elles"],
     groupe: 3,
     niveau: 4,
     radicalImp: "moul-",
-  },
-  {
-    infinitif: "méfaire",
-    groupe: 3,
-    niveau: 3,
-    radicalImp: "méfais-",
   },
  {
     infinitif: "reproduire",
