@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-23i — 23i : voix de l'imparfait (8 s / 11 s) ; répartir et bruire retirés (verbesImparfait_gd.js v=3) — 23h : imparfait 1-2-3 progression mixte, consigne verte, demi-points, pelotes violettes en séries 5-6 ; départir, méfaire, se frayer retirés de l'imparfait ; reconstruire corrigé (imparfait et PP jeu 3) — 23g : une zone circonscrite, une promesse faite ; participepasse_jeu2 v=7 — 23f : exemples du jeu 2 du PP revus (valise défaite…), méfaire supprimé partout ; participepasse_jeu2 v=6, jeu3 v=7, data.js v=5 — 23e : saisie, apostrophe ’ = ' et espace accepté à la place de l'apostrophe d'élision (tous les jeux à saisie sauf infinitif et accents) — 23d : jeu 3 du PP, je/tu + être : féminin accepté (enhardi(e)) ; elle + être : terminaison et pelotes au féminin (-ie) — 23c : se frayer supprimé (participepasse_jeu1.js et jeu3.js v=6) — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-23j — 23j : imparfait et futur, la bonne pelote devient vert émeraude (#27ae60), distinct du vert pistache du 1er groupe — 23i : voix de l'imparfait (8 s / 11 s) ; répartir et bruire retirés (verbesImparfait_gd.js v=3) — 23h : imparfait 1-2-3 progression mixte, consigne verte, demi-points, pelotes violettes en séries 5-6 ; départir, méfaire, se frayer retirés de l'imparfait ; reconstruire corrigé (imparfait et PP jeu 3) — 23g : une zone circonscrite, une promesse faite ; participepasse_jeu2 v=7 — 23f : exemples du jeu 2 du PP revus (valise défaite…), méfaire supprimé partout ; participepasse_jeu2 v=6, jeu3 v=7, data.js v=5 — 23e : saisie, apostrophe ’ = ' et espace accepté à la place de l'apostrophe d'élision (tous les jeux à saisie sauf infinitif et accents) — 23d : jeu 3 du PP, je/tu + être : féminin accepté (enhardi(e)) ; elle + être : terminaison et pelotes au féminin (-ie) — 23c : se frayer supprimé (participepasse_jeu1.js et jeu3.js v=6) — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -1725,6 +1725,14 @@ const COULEUR_CONSIGNE_PRESENT = '#1f6fb2';
 const COULEUR_CONSIGNE_IMPARFAIT = '#1e8449';
 
 // Demi-points (présent) : 1 point du premier coup, ½ point au 2e essai
+// Bonne pelote : vert émeraude franc, bien distinct du vert pistache du 1er groupe
+// (l'ancienne classe « correct » la repeignait dans un vert proche de celui du 1er groupe)
+const VERT_BONNE_REPONSE = '#27ae60';
+function marquerBonnePelote(btn) {
+    btn.style.background = VERT_BONNE_REPONSE;
+    btn.style.color = '#fff';
+}
+
 function ajouterPointDemi(nbErreurs) {
     const pts = nbErreurs > 0 ? 0.5 : 1;
     scoreSerie += pts; scoreTotal += pts;
@@ -4461,7 +4469,7 @@ function validerFutPelote(termChoisie, bonneTerminaison, sujetAff, radical, v) {
         document.getElementById('total-score').innerText = scoreTotal;
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
             b.disabled = true;
-            if (b.innerText.replace(/-/g,'') === bonneTerminaison) b.classList.add('correct');
+            if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
         });
         document.getElementById('imp-pelotes-sujet').innerHTML = `<span style="color:#6c3483; font-weight:bold;">${formeComplete}</span>`;
         parler(formeComplete);
@@ -4484,7 +4492,7 @@ function validerFutPelote(termChoisie, bonneTerminaison, sujetAff, radical, v) {
             msg.style.color = '#e74c3c';
             msg.innerText = `❌ C'était : ${formeComplete}`; setTimeout(fuzzJuju, 0);
             document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-                if (b.innerText.replace(/-/g,'') === bonneTerminaison) b.classList.add('correct');
+                if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
             });
             parler(formeComplete);
             setTimeout(prochain, 2500);
@@ -4653,7 +4661,7 @@ function validerImpPelote(termChoisie, bonneTerminaison, sujetAff, radicalNet, v
         // Désactiver toutes les pelotes et afficher forme complète en haut
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
             b.disabled = true;
-            if (b.innerText.replace('-','') === bonneTerminaison) b.classList.add('correct');
+            if (b.innerText.replace('-','') === bonneTerminaison) marquerBonnePelote(b);
         });
         document.getElementById('imp-pelotes-sujet').innerHTML = `<span style="color:#6c3483; font-weight:bold;">${formeComplete}</span>`;
         parler(formeComplete);
@@ -4677,7 +4685,7 @@ function validerImpPelote(termChoisie, bonneTerminaison, sujetAff, radicalNet, v
             msg.style.color = '#e74c3c';
             msg.innerText = `❌ C'était : ${formeComplete}`; setTimeout(fuzzJuju, 0);
             document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-                if (b.innerText.replace(/-/g,'') === bonneTerminaison) b.classList.add('correct');
+                if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
             });
             parler(formeComplete);
             setTimeout(prochain, 2500);
