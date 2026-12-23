@@ -3146,5 +3146,4 @@ radicalAlt: "transparaî-",
 { infinitif: "refaire", groupe: 3, niveau: 3, radical: "refai-", radicalPluriel: "ref-", terminaisons: "s|s|t|ont" }, // ils/elles refont
 { infinitif: "satisfaire", groupe: 3, niveau: 3, radical: "satisfai-", radicalPluriel: "satisf-", terminaisons: "s|s|t|ont" }, // ils/elles satisfont
 { infinitif: "contrefaire", groupe: 3, niveau: 3, radical: "contrefai-", radicalPluriel: "contref-", terminaisons: "s|s|t|ont" }, // ils/elles contrefont
-{ infinitif: "méfaire", groupe: 3, niveau: 3, radical: "méfai-", radicalPluriel: "méf-", terminaisons: "s|s|t|ont" }, // ils/elles méfont
 ];

@@ -297,7 +297,6 @@ const verbesPP_jeu3 = [
   {"inf":"interdire","rad":"interd","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"interdis","psTu":"interdis","psElle":"interdit","gr":3},
   {"inf":"introduire","rad":"introdu","cible":"it","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"introduisis","psTu":"introduisis","psElle":"introduisit","gr":3},
   {"inf":"joindre","rad":"jo","cible":"int","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"joignis","psTu":"joignis","psElle":"joignit","gr":3},
-  {"inf":"méfaire","rad":"méf","cible":"ait","niveau":"difficile","source":"jeu2","psGroupe":"I3","psJe":"méfis","psTu":"méfis","psElle":"méfit","gr":3},
   {"inf":"se méprendre","rad":"mépr","cible":"is","niveau":"difficile","source":"jeu2","psGroupe":"I3","psJe":"me mépris","psTu":"te mépris","psElle":"se méprit","gr":3},
   {"inf":"oindre","rad":"o","cible":"int","niveau":"difficile","source":"jeu2","psGroupe":"I3","psJe":"oignis","psTu":"oignis","psElle":"oignit","gr":3},
   {"inf":"peindre","rad":"pe","cible":"int","niveau":"facile","source":"jeu2","psGroupe":"I3","psJe":"peignis","psTu":"peignis","psElle":"peignit","gr":3},
