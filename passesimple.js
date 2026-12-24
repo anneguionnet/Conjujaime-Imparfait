@@ -1,4 +1,6 @@
-// Conju J'aime — Passé simple — 331 verbes — base complète
+// Conju J'aime — Passé simple — base complète
+// déc. 2026 (validé par Anne) : retirés repartir, départir, méfaire, se frayer ; reconstruire corrigé ;
+// groupes corrigés : bouillir (3e), enfouir, engourdir, se blottir, s'enhardir (2e)
 // Terminaisons A  : -ai / -as / -a / -a / -èrent
 // Terminaisons I  : -is / -is / -it / -it / -irent
 // Terminaisons U  : -us / -us / -ut / -ut / -urent
@@ -109,7 +111,6 @@ const verbesPS_A = [
   { inf: "ressemeler", niv: 4, rad: "ressemel" },
   { inf: "s'arrêter", niv: 1, formes: ["m'arrêt", "t'arrêt", "s'arrêt", "s'arrêt", "s'arrêt"] },
   { inf: "se dévouer", niv: 2, formes: ["me dévou", "te dévou", "se dévou", "se dévou", "se dévou"] },
-  { inf: "se frayer", niv: 4, formes: ["me fray", "te fray", "se fray", "se fray", "se fray"] },
   { inf: "secouer", niv: 1, rad: "secou" },
   { inf: "soudoyer", niv: 3, rad: "soudoy" },
   { inf: "souffler", niv: 1, rad: "souffl" },
@@ -147,7 +148,7 @@ const verbesPS_I = [
   { inf: "blondir", niv: 1, rad: "blond", gr:2 },
   { inf: "blêmir", niv: 1, rad: "blêm", gr:2 },
   { inf: "bondir", niv: 1, rad: "bond", gr:2 },
-  { inf: "bouillir", niv: 2, rad: "bouill", gr:2 },
+  { inf: "bouillir", niv: 2, rad: "bouill", gr:3 },
   { inf: "brunir", niv: 1, rad: "brun", gr:2 },
   { inf: "bâtir", niv: 1, rad: "bât", gr:2 },
   { inf: "bénir", niv: 1, rad: "bén", gr:2 },
@@ -184,7 +185,6 @@ const verbesPS_I = [
   { inf: "définir", niv: 1, rad: "défin", gr:2 },
   { inf: "démentir", niv: 2, rad: "dément", gr:3 },
   { inf: "démordre", niv: 2, rad: "démord", gr:3 },
-  { inf: "départir", niv: 2, rad: "départ", gr:3 },
   { inf: "dépeindre", niv: 3, rad: "dépeign", gr:3 },
   { inf: "dépendre", niv: 2, rad: "dépend", gr:3 },
   { inf: "déteindre", niv: 4, rad: "déteign", gr:3 },
@@ -194,10 +194,10 @@ const verbesPS_I = [
   { inf: "embellir", niv: 1, rad: "embell", gr:2 },
   { inf: "emplir", niv: 1, rad: "empl", gr:2 },
   { inf: "enduire", niv: 3, rad: "enduis", gr:3 },
-  { inf: "enfouir", niv: 2, rad: "enfou", gr:3 },
+  { inf: "enfouir", niv: 2, rad: "enfou", gr:2 },
   { inf: "enfreindre", niv: 4, rad: "enfreign", gr:3 },
   { inf: "engloutir", niv: 1, rad: "englout", gr:2 },
-  { inf: "engourdir", niv: 2, rad: "engourd", gr:3 },
+  { inf: "engourdir", niv: 2, rad: "engourd", gr:2 },
   { inf: "enjoindre", niv: 4, rad: "enjoign", gr:3 },
   { inf: "enrichir", niv: 1, rad: "enrich", gr:2 },
   { inf: "entendre", niv: 1, rad: "entend", gr:3 },
@@ -217,7 +217,6 @@ const verbesPS_I = [
   { inf: "joindre", niv: 4, rad: "joign", gr:3 },
   { inf: "mentir", niv: 1, rad: "ment", gr:3 },
   { inf: "mordre", niv: 1, rad: "mord", gr:3 },
-  { inf: "méfaire", niv: 3, rad: "méf", gr:3 },
   { inf: "se méprendre", niv: 2, formes: ["me mépr", "te mépr", "se mépr", "se mépr", "se mépr"] , gr:3 },
   { inf: "naître", niv: 4, rad: "naqu", gr:3 },
   { inf: "oindre", niv: 4, rad: "oign", gr:3 },
@@ -235,7 +234,7 @@ const verbesPS_I = [
   { inf: "proscrire", niv: 4, rad: "proscriv", gr:3 },
   { inf: "prétendre", niv: 2, rad: "prétend", gr:3 },
   { inf: "prévoir", niv: 2, rad: "prév", gr:3 },
-  { inf: "reconstruire", niv: 3, rad: "recontruis", gr:3 },
+  { inf: "reconstruire", niv: 3, rad: "reconstruis", gr:3 },
   { inf: "recoudre", niv: 3, rad: "recous", gr:3 },
   { inf: "recuire", niv: 3, rad: "recuis", gr:3 },
   { inf: "redire", niv: 2, rad: "red", gr:3 },
@@ -244,7 +243,6 @@ const verbesPS_I = [
   { inf: "rejoindre", niv: 4, rad: "rejoign", gr:3 },
   { inf: "rendre", niv: 1, rad: "rend", gr:3 },
   { inf: "renduire", niv: 3, rad: "renduis", gr:3 },
-  { inf: "repartir", niv: 3, rad: "repart", gr:3 },
   { inf: "repeindre", niv: 3, rad: "repeign", gr:3 },
   { inf: "reproduire", niv: 4, rad: "reproduis", gr:3 },
   { inf: "requérir", niv: 4, rad: "requ", gr:3 },
@@ -266,7 +264,7 @@ const verbesPS_I = [
   { inf: "réécrire", niv: 3, rad: "réécriv", gr:3 },
   { inf: "s’éprendre", niv: 3, formes: ["m'épr", "t'épr", "s'épr", "s'épr", "s'épr"] , gr:3 },
   { inf: "satisfaire", niv: 3, rad: "satisf", gr:3 },
-  { inf: "se blottir", niv: 1, formes: ["me blott", "te blott", "se blott", "se blott", "se blott"] , gr:3 },
+  { inf: "se blottir", niv: 1, formes: ["me blott", "te blott", "se blott", "se blott", "se blott"] , gr:2 },
   { inf: "se morfondre", niv: 3, formes: ["me morfond", "te morfond", "se morfond", "se morfond", "se morfond"] , gr:3 },
   { inf: "se rendre", niv: 1, formes: ["me rend", "te rend", "se rend", "se rend", "se rend"] , gr:3 },
   { inf: "se repentir", niv: 2, formes: ["me repent", "te repent", "se repent", "se repent", "se repent"] , gr:3 },
@@ -283,7 +281,7 @@ const verbesPS_I = [
   { inf: "séduire", niv: 3, rad: "séduis", gr:3 },
   { inf: "s’endormir", niv: 1, formes: ["m'endorm", "t'endorm", "s'endorm", "s'endorm", "s'endorm"] , gr:3 },
   { inf: "s’enfuir", niv: 1, formes: ["m’enfu", "t’enfu", "s’enfu", "s’enfu", "s’enfu"] , gr:3 },
-  { inf: "s’enhardir", niv: 3, formes: ["m’enhard", "t’enhard", "s’enhard", "s’enhard", "s’enhard"] , gr:3 },
+  { inf: "s’enhardir", niv: 3, formes: ["m’enhard", "t’enhard", "s’enhard", "s’enhard", "s’enhard"] , gr:2 },
   { inf: "s’enquérir", niv: 4, formes: ["m’enqu", "t’enqu", "s’enqu", "s’enqu", "s’enqu"] , gr:3 },
   { inf: "teindre", niv: 4, rad: "teign", gr:3 },
   { inf: "tendre", niv: 2, rad: "tend", gr:3 },
