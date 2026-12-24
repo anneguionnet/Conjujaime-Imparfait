@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Conju J'aime — index.html — version 2026-dec-23j — 23j : imparfait et futur, la bonne pelote devient vert émeraude (#27ae60), distinct du vert pistache du 1er groupe — 23i : voix de l'imparfait (8 s / 11 s) ; répartir et bruire retirés (verbesImparfait_gd.js v=3) — 23h : imparfait 1-2-3 progression mixte, consigne verte, demi-points, pelotes violettes en séries 5-6 ; départir, méfaire, se frayer retirés de l'imparfait ; reconstruire corrigé (imparfait et PP jeu 3) — 23g : une zone circonscrite, une promesse faite ; participepasse_jeu2 v=7 — 23f : exemples du jeu 2 du PP revus (valise défaite…), méfaire supprimé partout ; participepasse_jeu2 v=6, jeu3 v=7, data.js v=5 — 23e : saisie, apostrophe ’ = ' et espace accepté à la place de l'apostrophe d'élision (tous les jeux à saisie sauf infinitif et accents) — 23d : jeu 3 du PP, je/tu + être : féminin accepté (enhardi(e)) ; elle + être : terminaison et pelotes au féminin (-ie) — 23c : se frayer supprimé (participepasse_jeu1.js et jeu3.js v=6) — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
+<!-- Conju J'aime — index.html — version 2026-dec-24a — 24a : la bonne pelote est vert émeraude (#27ae60) dans TOUS les jeux à pelotes (présent 1-2-3, passé simple, participe passé 1-2-3, accents 1-2, imparfait, futur, subjonctif) ; imparfait et futur : bonne pelote repérée par une étiquette (data-term) et non plus par son texte — 23j : 23j : imparfait et futur, la bonne pelote devient vert émeraude (#27ae60), distinct du vert pistache du 1er groupe — 23i : voix de l'imparfait (8 s / 11 s) ; répartir et bruire retirés (verbesImparfait_gd.js v=3) — 23h : imparfait 1-2-3 progression mixte, consigne verte, demi-points, pelotes violettes en séries 5-6 ; départir, méfaire, se frayer retirés de l'imparfait ; reconstruire corrigé (imparfait et PP jeu 3) — 23g : une zone circonscrite, une promesse faite ; participepasse_jeu2 v=7 — 23f : exemples du jeu 2 du PP revus (valise défaite…), méfaire supprimé partout ; participepasse_jeu2 v=6, jeu3 v=7, data.js v=5 — 23e : saisie, apostrophe ’ = ' et espace accepté à la place de l'apostrophe d'élision (tous les jeux à saisie sauf infinitif et accents) — 23d : jeu 3 du PP, je/tu + être : féminin accepté (enhardi(e)) ; elle + être : terminaison et pelotes au féminin (-ie) — 23c : se frayer supprimé (participepasse_jeu1.js et jeu3.js v=6) — 23b : participe passé, pelotes vert/orange/rouge selon le groupe (champ gr) en séries 1-4, violet en 5-6 ; participepasse_jeu1/2/3.js v=5 — 23a : départir supprimé (participepasse_jeu1.js v=4, participepasse_jeu3.js v=4) — 21c : pied de page « Décembre 2026 » — 21b : jeu 3 du présent, pelotes -s/-t/-d… orange (2e groupe) ou rouge (3e groupe) comme dans le jeu 2 — 21a : data.js v=4 (se répondre/se correspondre au pluriel seulement ; se découdre/se tendre/se transmettre à la 3e personne) — 20g : faire + 5 composés au pluriel (font…), règle de sécurité anti « faient », data.js v=3 — 20e : data.js v=2 (doublons de faire et composés supprimés) — 20d : presentTous progression mixte + pelotes pouvoir/vouloir/valoir/vaincre corrigées + doubles orthographes — 20c : present2 progression mixte + correction être + connaît/connait accepté (il/elle/on) — 20b : voix, liaison « elles + voyelle » corrigée (tous les jeux) — 20a : present1 progression mixte (pelotes / terminaison / forme entière), consigne, demi-points, pelotes violettes en séries 5-6 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -1728,9 +1728,17 @@ const COULEUR_CONSIGNE_IMPARFAIT = '#1e8449';
 // Bonne pelote : vert émeraude franc, bien distinct du vert pistache du 1er groupe
 // (l'ancienne classe « correct » la repeignait dans un vert proche de celui du 1er groupe)
 const VERT_BONNE_REPONSE = '#27ae60';
+// Utilisée dans TOUS les jeux à pelotes (présent, passé simple, participe passé,
+// accents, imparfait, futur, subjonctif). Retire les anciennes classes « correct »
+// et « correct-p2 » : leur règle !important dans style.css écraserait l'émeraude.
 function marquerBonnePelote(btn) {
-    btn.style.background = VERT_BONNE_REPONSE;
+    btn.classList.remove('correct', 'correct-p2');
+    btn.style.outline = 'none';
+    btn.style.boxShadow = '';
+    btn.style.setProperty('background', VERT_BONNE_REPONSE, 'important');
     btn.style.color = '#fff';
+    btn.style.opacity = '1';
+    btn.style.transform = 'scale(1.12)';
 }
 
 function ajouterPointDemi(nbErreurs) {
@@ -2096,7 +2104,7 @@ function verifierTerminaison(term, btn, zone) {
     document.querySelectorAll('.pelote-terminaison').forEach(b => b.disabled = true);
 
     if (term === bonne) {
-        btn.classList.add('correct');
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerText   = ajouterPointDemi(zone.dataset.essai === '1' ? 1 : 0);
         document.getElementById('present-conjugaison').innerText = `${sujet} ${radical}${term}`;
@@ -2120,7 +2128,7 @@ function verifierTerminaison(term, btn, zone) {
         msg.style.color = '#e74c3c';
         msg.innerText   = '✗ Regarde bien le sujet'; setTimeout(fuzzJuju, 0);
         document.querySelectorAll('#present-pelotes .pelote-terminaison').forEach(b => {
-            if (b.textContent === bonne) b.classList.add('correct');
+            if (b.textContent === bonne) marquerBonnePelote(b);
         });
         document.getElementById('present-conjugaison').innerText = `${sujet} ${radical}${bonne}`;
         parler(sujet + ' ' + radical + bonne);
@@ -2214,7 +2222,7 @@ function verifierP2Pelote(p, btn, zone) {
     const couleurBtn = btn.classList.contains('orange') ? 'orange' : 'rouge';
 
     if (p.correct) {
-        btn.classList.add('correct-p2');
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerText   = ajouterPointDemi(p2EssaiCount);
         document.getElementById('p2-conjugaison').innerText = `${sujet} ${radical}${terminaison}`;
@@ -2229,7 +2237,7 @@ function verifierP2Pelote(p, btn, zone) {
             msg.innerText   = `✗ La réponse : ${sujet} ${radical}${terminaison}`; setTimeout(fuzzJuju, 0);
             document.getElementById('p2-conjugaison').innerText = `${sujet} ${radical}${terminaison}`;
             document.querySelectorAll('#p2-pelotes .pelote-terminaison').forEach(b => {
-                if (b.dataset.correct === '1') b.classList.add('correct-p2');
+                if (b.dataset.correct === '1') marquerBonnePelote(b);
             });
             parler(sujet + ' ' + radical + terminaison);
             setTimeout(prochain, 3000);
@@ -2564,7 +2572,7 @@ function verifierPTPelote(p, btn, zone) {
     document.querySelectorAll('#pt-pelotes .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (p.correct) {
-        btn.classList.add('correct-p2');
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerText   = ajouterPointDemi(ptEssaiCount);
         document.getElementById('pt-conjugaison').innerText = `${sujet} ${radical}${terminaison}`;
@@ -2579,7 +2587,7 @@ function verifierPTPelote(p, btn, zone) {
             msg.innerText   = `✗ La réponse : ${sujet} ${radical}${terminaison}`; setTimeout(fuzzJuju, 0);
             document.getElementById('pt-conjugaison').innerText = `${sujet} ${radical}${terminaison}`;
             document.querySelectorAll('#pt-pelotes .pelote-terminaison').forEach(b => {
-                if (b.dataset.correct === '1') b.classList.add('correct-p2');
+                if (b.dataset.correct === '1') marquerBonnePelote(b);
             });
             parler(sujet + ' ' + radical + terminaison);
             setTimeout(prochain, 3000);
@@ -2931,7 +2939,7 @@ function validerPSPelote(termChoisie, correct, btn, zone) {
     document.querySelectorAll('#ps-pelotes-zone .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (correct) {
-        btn.classList.add('correct');
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerText   = '✓ Bravo !';
         scoreTotal++; scoreSerie++;
@@ -2957,7 +2965,7 @@ function validerPSPelote(termChoisie, correct, btn, zone) {
         msg.innerText   = "✗ C'était : " + formeComplete;
         setTimeout(fuzzJuju, 0);
         document.querySelectorAll('#ps-pelotes-zone .pelote-terminaison').forEach(b => {
-            if (b.innerText === '-' + bonneTerminaison) b.classList.add('correct');
+            if (b.innerText === '-' + bonneTerminaison) marquerBonnePelote(b);
         });
         parler(formeComplete);
         setTimeout(prochain, 2500);
@@ -3354,7 +3362,7 @@ function validerPP3Pelote(correct, btn, zone, v) {
     document.querySelectorAll('#pp3-pelotes-zone .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (correct) {
-        btn.style.outline = '3px solid #2ecc71';
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerHTML   = ppAjouterPoint();
         {
@@ -3477,7 +3485,7 @@ function validerPP2Pelote(codeChoisi, correct, btn, zone, v) {
     document.querySelectorAll('#pp2-pelotes-zone .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (correct) {
-        btn.style.outline = '3px solid #2ecc71';
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerHTML   = `${ppAjouterPoint()}<br><i>${exemplePP(v)}</i>`;
         document.getElementById('pp2-pelotes-radical').innerHTML =
@@ -3780,7 +3788,7 @@ function validerAccents2Pelote(correct, btn, zone, v) {
         : explicationDefaut;
 
     if (correct) {
-        btn.style.outline = '3px solid #2ecc71';
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerHTML   = `✅ Bravo !<br><i>${explication}</i>`;
         scoreSerie++; scoreTotal++;
@@ -3924,7 +3932,7 @@ function validerAccents1Pelote(correct, btn, zone, v) {
         : explicationDefaut;
 
     if (correct) {
-        btn.style.outline = '3px solid #2ecc71';
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerHTML   = `✅ Bravo !<br><i>${explication}</i>`;
         scoreSerie++; scoreTotal++;
@@ -4118,7 +4126,7 @@ function validerPP1Pelote(termChoisie, correct, btn, zone, v) {
     document.querySelectorAll('#pp1-pelotes-zone .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (correct) {
-        btn.style.outline = '3px solid #2ecc71';
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerHTML   = `${ppAjouterPoint()}<br><i>${exemplePP(v)}</i>`;
         document.getElementById('pp1-pelotes-radical').innerHTML =
@@ -4418,6 +4426,7 @@ function afficherFutur(v) {
             btn.className = 'pelote-terminaison ' + couleur.cls;
             btn.style.background = couleur.hex;
             btn.innerText = '-' + term;
+            btn.dataset.term = term;
             btn.onclick = () => validerFutPelote(term, bonneTerminaison, sujetAff, radical, v);
             pzone.appendChild(btn);
         });
@@ -4469,7 +4478,7 @@ function validerFutPelote(termChoisie, bonneTerminaison, sujetAff, radical, v) {
         document.getElementById('total-score').innerText = scoreTotal;
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
             b.disabled = true;
-            if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
+            if ((b.dataset.term || b.innerText.replace(/-/g,'')) === bonneTerminaison) marquerBonnePelote(b);
         });
         document.getElementById('imp-pelotes-sujet').innerHTML = `<span style="color:#6c3483; font-weight:bold;">${formeComplete}</span>`;
         parler(formeComplete);
@@ -4477,7 +4486,7 @@ function validerFutPelote(termChoisie, bonneTerminaison, sujetAff, radical, v) {
     } else {
         futEssaiCount++;
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-            if (b.innerText.replace(/-/g,'') === termChoisie) b.classList.add('wrong');
+            if ((b.dataset.term || b.innerText.replace(/-/g,'')) === termChoisie) b.classList.add('wrong');
             b.disabled = true;
         });
         if (futEssaiCount === 1) {
@@ -4492,7 +4501,7 @@ function validerFutPelote(termChoisie, bonneTerminaison, sujetAff, radical, v) {
             msg.style.color = '#e74c3c';
             msg.innerText = `❌ C'était : ${formeComplete}`; setTimeout(fuzzJuju, 0);
             document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-                if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
+                if ((b.dataset.term || b.innerText.replace(/-/g,'')) === bonneTerminaison) marquerBonnePelote(b);
             });
             parler(formeComplete);
             setTimeout(prochain, 2500);
@@ -4605,6 +4614,7 @@ function afficherImparfait(v) {
             if (serie >= 5) btn.className = 'pelote-terminaison violet-clair';
             else { btn.className = 'pelote-terminaison ' + couleur.cls; btn.style.background = couleur.hex; }
             btn.innerText = term;
+            btn.dataset.term = term;
             btn.onclick = () => validerImpPelote(term, bonneTerminaison, sujetAff, radicalNet, v);
             pzone.appendChild(btn);
         });
@@ -4661,7 +4671,7 @@ function validerImpPelote(termChoisie, bonneTerminaison, sujetAff, radicalNet, v
         // Désactiver toutes les pelotes et afficher forme complète en haut
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
             b.disabled = true;
-            if (b.innerText.replace('-','') === bonneTerminaison) marquerBonnePelote(b);
+            if ((b.dataset.term || b.innerText.replace(/-/g,'')) === bonneTerminaison) marquerBonnePelote(b);
         });
         document.getElementById('imp-pelotes-sujet').innerHTML = `<span style="color:#6c3483; font-weight:bold;">${formeComplete}</span>`;
         parler(formeComplete);
@@ -4669,7 +4679,7 @@ function validerImpPelote(termChoisie, bonneTerminaison, sujetAff, radicalNet, v
     } else {
         impEssaiCount++;
         document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-            if (b.innerText.replace(/-/g,'') === termChoisie) b.classList.add('wrong');
+            if ((b.dataset.term || b.innerText.replace(/-/g,'')) === termChoisie) b.classList.add('wrong');
             b.disabled = true;
         });
         if (impEssaiCount === 1) {
@@ -4685,7 +4695,7 @@ function validerImpPelote(termChoisie, bonneTerminaison, sujetAff, radicalNet, v
             msg.style.color = '#e74c3c';
             msg.innerText = `❌ C'était : ${formeComplete}`; setTimeout(fuzzJuju, 0);
             document.querySelectorAll('#imp-pelotes-zone .pelote-terminaison').forEach(b => {
-                if (b.innerText.replace(/-/g,'') === bonneTerminaison) marquerBonnePelote(b);
+                if ((b.dataset.term || b.innerText.replace(/-/g,'')) === bonneTerminaison) marquerBonnePelote(b);
             });
             parler(formeComplete);
             setTimeout(prochain, 2500);
@@ -4879,6 +4889,7 @@ function afficherImparfait3(v) {
             if (serie >= 5) btn.className = 'pelote-terminaison violet-clair';
             else { btn.className = 'pelote-terminaison ' + couleur.cls; btn.style.background = couleur.hex; }
             btn.innerText = '-' + term;
+            btn.dataset.term = term;
             btn.onclick = () => validerImpPelote(term, bonneTerminaison, sujetAff, radicalNet, v);
             pzone.appendChild(btn);
         });
@@ -5151,7 +5162,7 @@ function verifierSPPelote(p, btn, zone, sujetAff, radicalNet, terminaison) {
     document.querySelectorAll('#sp-pelotes .pelote-terminaison').forEach(b => b.disabled = true);
 
     if (p.correct) {
-        btn.classList.add('correct');
+        marquerBonnePelote(btn);
         msg.style.color = '#2ecc71';
         msg.innerText   = '✓ Bravo !';
         document.getElementById('sp-conjugaison').innerText = `${sujetAff}${radicalNet}${terminaison}`;
@@ -5170,7 +5181,7 @@ function verifierSPPelote(p, btn, zone, sujetAff, radicalNet, terminaison) {
             msg.innerText = `✗ La réponse : ${sujetAff}${radicalNet}${terminaison}`;
             document.getElementById('sp-conjugaison').innerText = `${sujetAff}${radicalNet}${terminaison}`;
             document.querySelectorAll('#sp-pelotes .pelote-terminaison').forEach(b => {
-                if (b.dataset.correct === '1') b.classList.add('correct');
+                if (b.dataset.correct === '1') marquerBonnePelote(b);
             });
             parler(sujetAff + radicalNet + terminaison);
             setTimeout(prochain, 3000);
