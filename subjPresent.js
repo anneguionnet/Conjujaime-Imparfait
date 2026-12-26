@@ -1,3 +1,4 @@
+// déc. 2026 (validé par Anne) : retirés méfaire et repartir
 const verbesSubjPresent = [
   // REGULIER
 //GROUPE 1 //
@@ -413,7 +414,6 @@ const verbesSubjPresent = [
 { infinitif: "contrefaire", niveau: 3, radical: "contrefass" },
   { infinitif: "défaire", niveau: 2, radical: "défass" },
   { infinitif: "faire", niveau: 2, radical: "fass" },
-  { infinitif: "méfaire", niveau: 3, radical: "méfass" },
   { infinitif: "refaire", niveau: 3, radical: "refass" },
   { infinitif: "satisfaire", niveau: 3, radical: "satisfass" },
   { infinitif: "comparaître", niveau: 3, radical: "comparaiss" },
@@ -454,7 +454,6 @@ const verbesSubjPresent = [
   { infinitif: "relire", niveau: 3, radical: "relis" },
   { infinitif: "reluire", niveau: 3, radical: "reluis" },
   { infinitif: "renduire", niveau: 3, radical: "renduis" },
-  { infinitif: "repartir", niveau: 3, radical: "repart" },
   { infinitif: "reproduire", niveau: 3, radical: "reproduis" },
   { infinitif: "ressentir", niveau: 2, radical: "ressent" },
   { infinitif: "resservir", niveau: 2, radical: "resserv" },
